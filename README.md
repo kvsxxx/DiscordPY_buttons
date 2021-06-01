@@ -118,3 +118,141 @@ Beispiel:
 ```py
 wait_for_anybutton(check = lambda btn, msg: btn.label == "ein text")
 ```
+
+
+# Dokumentation
+
+
+## Message
+
+Enthält alles was `discord.Message` hat plus:
+
+- buttons
+    
+    `List[Button]`
+
+    Eine Liste aus Buttons die in der Nachricht sind
+
+## ResponseMessage
+
+Enthält alles was `ButtonExt.Message` enthält plus:
+
+- pressedButton
+
+    `ButtonExt.PressedButton`
+
+    Der gedrückte Button
+
+- acknowledge
+
+    `function()`
+
+    Sendet eine "response", das die Interaction erhalten wurde, das ist das wo da steht "Denkt nach..."
+
+- respond
+
+    `function(content=None, *, embed: discord.Embed = None, file=None,          files=None, buttons: List[Button] = None, ninjaMode = False)`
+
+    Antwortet auf die Nachricht
+
+    >>> Wenn Ninja Mode True ist, dann wird kein content gesendet, aber wird als fertig dings markiert
+
+## Interaction
+
+Eine Interaction Klasse
+
+- ID
+
+    `string`
+
+    Die Interaction ID
+
+- Token
+
+    `string`
+
+    Das Intearction Token
+
+## PressedButton
+
+Ein Gedruckter Button
+
+Enthält alles aus `Interaction` plus
+
+- Custom_ID
+
+    `string`
+
+    Die CustomID vom gedrückten Button
+
+- Component_type
+
+    `int`
+
+    Ehrlich... Keine Ahnung was das ist
+
+## Button
+
+```py
+label: str, color: int, customID: str, inline: bool = False, emoji: discord.Emoji = None, disabled: bool = False
+```
+
+`label` - Der Text der angezeigt wird für den Button
+
+`color` - Die Farbe vom Button. Farben gibt es bei `ButtonExt.Colors`
+
+`customID` - Eine CustomID mit dem der Button jederzeit identifiziert werden kann
+
+`inline` - Ob der Button in einer Reihe angezeigt werden soll
+
+`Emoji` - *noch* keine Ahnung
+
+`disabled` True wenn der Button nicht drückbar sein soll
+
+`.type` - Der Typ (unwichtig)
+
+`.color` - Die Farbe
+
+`.custom_id` - Die Custom ID
+
+`.inline` - Ob der Button inline ist
+
+`.emoji` - Der Emoji
+
+`.disabled` - Ob der Button nicht drückbar ist
+
+## Linkbutton
+
+```py
+label: str, url: str, inline: bool = False, emoji: discord.Emoji = None, disabled: bool = False
+```
+
+`label` - Der Text der angezeigt wird für den Button
+
+`customID` - Eine CustomID mit dem der Button jederzeit identifiziert werden kann
+
+`inline` - Ob der Button in einer Reihe angezeigt werden soll
+
+`url` - Der Link der geöffnet wird wenn der Button gedrückt wird
+
+`Emoji` - *noch* keine Ahnung
+
+`disabled` True wenn der Button nicht drückbar sein soll
+
+`.type` - Der Typ (unwichtig)
+
+`.color` - Die Farbe
+
+`.custom_id` - Die Custom ID
+
+`.inline` - Ob der Button inline ist
+
+`.emoji` - Der Emoji
+
+`.disabled` - Ob der Button nicht drückbar ist
+
+## Send
+
+```py
+
+```
