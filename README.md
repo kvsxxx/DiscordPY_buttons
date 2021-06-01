@@ -223,17 +223,34 @@ label: str, color: int, customID: str, inline: bool = False, emoji: discord.Emoj
 
 `disabled` True wenn der Button nicht drückbar sein soll
 
-`.type` - Der Typ (unwichtig)
 
-`.color` - Die Farbe
 
-`.custom_id` - Die Custom ID
+- type
+    ```py
+    int
+    ```
+    Der Typ (unwichtig)
 
-`.inline` - Ob der Button inline ist
+- color
+    ```py
+    int
+    ```
+    Die Farbe
 
-`.emoji` - Der Emoji
+- custom_id
+    ```py
+    str
+    ```
+    Die Custom ID
 
-`.disabled` - Ob der Button nicht drückbar ist
+- inline
+    Ob der Button inline ist
+
+- emoji
+    Der Emoji
+
+- disabled
+    Ob der Button nicht drückbar ist
 
 ## Linkbutton
 
