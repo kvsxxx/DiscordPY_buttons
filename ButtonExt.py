@@ -32,7 +32,7 @@ async def setup(_client: commands.Bot, _method = None):
     ```
     Der Client (muss commands.Bot sein, wegen dem client.listen() Event)
     ```py
-    (function) _method
+    (function) _method(PressedButton, ButtonExt.Message)
     ```
     Die Funktion die ausgeführt werden soll wenn ein Button gedrückt wurde
 
@@ -47,7 +47,8 @@ async def setup(_client: commands.Bot, _method = None):
     async def waitFor_interactionCreate():
         data = await client.ws.wait_for('INTERACTION_CREATE', lambda x: x)
         if method != None:
-            await method(await GetButtonMessage(data, response=True))
+            msg = await GetButtonMessage(data, response=True)
+            await method(msg.pressedButton, msg)
         else:
             await (await GetButtonMessage(data, response=True)).respond(ninjaMode=True)
         await waitFor_interactionCreate()

@@ -76,14 +76,14 @@ Wenn am Anfang beim Setup eine Funktion eingetragen wurde, kann mit dieser der B
 
 Allgemeines Antworten:
 ```py
-async def on_button(message: ButtonExt.ResponseMessage):
-    await message.respond("Es wurde " + message.pressedButton.label + " gedrückt")
+async def on_button(button: ButtonExt.PressedButton, message: ButtonExt.ResponseMessage):
+    await message.respond("Es wurde " + button.label + " gedrückt")
 ```
 
 Nach der custom_id Filtern
 ```py
-async def on_button(message: ButtonExt.ResponseMessage):
-    if(message.pressedButton.Custom_ID == "coolerButton"):
+async def on_button(button: ButtonExt.PressedButton, message: ButtonExt.ResponseMessage):
+    if(button.Custom_ID == "coolerButton"):
         await message.respond("du hast also auf einen der coolen Buttons gedrückt hohoo")
 ```
 
@@ -119,6 +119,7 @@ Beispiel:
 wait_for_anybutton(check = lambda btn, msg: btn.label == "ein text")
 ```
 
+Beispiel Code gibt es [hier]("./index.py)
 
 # Dokumentation
 

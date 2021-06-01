@@ -22,9 +22,9 @@ async def on_message(message: discord.Message):
             ButtonExt.LinkButton(label="links gibt es auch", url="https://discord.com", inline=True)
         ])
         btn, msg = await ButtonExt.wait_for_press_id_on(x, "cuhler_button")
-        await msg.respond("ok bro.")
+        await msg.respond("ok bro, du hast das richtige gewählt")
 
-async def on_button_press(message: ButtonExt.ResponseMessage):
-   await message.respond(f"Du hast '{message.pressedButton.button.label}' gedrückt")
+async def on_button_press(pressedButton: ButtonExt.PressedButton, message: ButtonExt.ResponseMessage):
+   await message.respond(f"Du hast '{pressedButton.button.label}' gedrückt")
 
 client.run(settings.token)
