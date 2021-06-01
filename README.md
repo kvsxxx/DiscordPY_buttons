@@ -154,11 +154,9 @@ Enthält alles was `ButtonExt.Message` enthält plus:
     Sendet eine "response", das die Interaction erhalten wurde, das ist das wo da steht "Denkt nach..."
 
 - respond
-
     ```py
     function(content=None, *, embed: discord.Embed = None, file=None, files=None, buttons: List[Button] = None, ninjaMode = False)`
     ```
-
     Antwortet auf die Nachricht
 
     > Wenn Ninja Mode True ist, dann wird kein content gesendet, aber wird als fertig dings markiert
@@ -168,19 +166,15 @@ Enthält alles was `ButtonExt.Message` enthält plus:
 Eine Interaction Klasse
 
 - ID
-
     ```py
-    string
+    str
     ```
-
     Die Interaction ID
 
 - Token
-
     ```py
-    string
+    str
     ```
-
     Das Intearction Token
 
 ## PressedButton
@@ -190,22 +184,20 @@ Ein Gedruckter Button
 Enthält alles aus `Interaction` plus
 
 - Custom_ID
-
     ```py
-    string
+    str
     ```
-
     Die CustomID vom gedrückten Button
 
 - Component_type
-
     ```py
     int
     ```
-
     Ehrlich... Keine Ahnung was das ist
 
 ## Button
+
+### Init
 
 ```py
 label: str, color: int, customID: str, inline: bool = False, emoji: discord.Emoji = None, disabled: bool = False
@@ -223,7 +215,7 @@ label: str, color: int, customID: str, inline: bool = False, emoji: discord.Emoj
 
 `disabled` True wenn der Button nicht drückbar sein soll
 
-
+### Props
 
 - type
     ```py
@@ -244,15 +236,26 @@ label: str, color: int, customID: str, inline: bool = False, emoji: discord.Emoj
     Die Custom ID
 
 - inline
+    ```py
+    bool
+    ```
     Ob der Button inline ist
 
 - emoji
+    ```py
+    ???
+    ```
     Der Emoji
 
 - disabled
+    ```py
+    bool
+    ```
     Ob der Button nicht drückbar ist
 
 ## Linkbutton
+
+### Init
 
 ```py
 label: str, url: str, inline: bool = False, emoji: discord.Emoji = None, disabled: bool = False
@@ -270,17 +273,43 @@ label: str, url: str, inline: bool = False, emoji: discord.Emoji = None, disable
 
 `disabled` True wenn der Button nicht drückbar sein soll
 
-`.type` - Der Typ (unwichtig)
+### Props
 
-`.color` - Die Farbe
+- type 
+    ```py
+    int
+    ```
+    Der Typ (unwichtig)
 
-`.custom_id` - Die Custom ID
+- color
+    ```py
+    int
+    ```
+    Die Farbe
 
-`.inline` - Ob der Button inline ist
+- custom_id
+    ```py
+    str
+    ```
+    Die Custom ID
 
-`.emoji` - Der Emoji
+- inline
+    ```py
+    bool
+    ```
+    Ob der Button inline ist
 
-`.disabled` - Ob der Button nicht drückbar ist
+- emoji 
+    ```py
+    ???
+    ```
+    Der Emoji
+
+- disabled
+    ```py
+    bool
+    ```
+    Ob der Button nicht drückbar ist
 
 ## Send
 
