@@ -354,8 +354,6 @@ Alle Funktionen in der Extension
 
 ### setup
 
-### Send
-
 ```py
 (_client: commands.Bot, _method = None)
 ```
