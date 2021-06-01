@@ -1,35 +1,37 @@
 import asyncio
+from logging import warning
 from botRequest import BotRequests
 import discord
-import ButtonsExt
 from discord.ext import commands
+import ButtonsExt
+import settings
 
-client = discord.Client()
+client = commands.Bot(" ")
 
-token = "NzgyNjkyNTg4MDQ1NzI5ODAz.X8P5Rg.cb43KoT-G_gUIcln4I526V_2TYo"
-botRequests = BotRequests(token)
+botRequests = BotRequests(settings.token)
 
-@client.event
+@client.listen('on_connect')
 async def on_ready():
     print("ready")
     # entry = client.ws.EventListener(event="INTERACTION_CREATE", predicate=lambda x: x, result=result, future=future)
-        # self._dispatch_listeners.append(entry)
+    # self._dispatch_listeners.append(entry)
+    await ButtonsExt.prepare(client, on_button_press)
 
 
-@client.event
+    
+@client.listen('on_message')
 async def on_message(message: discord.Message):
     if(message.content.startswith("!btn")):
-        await ButtonsExt.Send(client, message.channel, "yup", buttons=[
-            ButtonsExt.Button("click me 1", 2, "testt")])
+        (await ButtonsExt.Send(message.channel, "Was bin ich?", buttons=[
+            ButtonsExt.Button("king", ButtonsExt.Colors.blurple, "richtig", True),
+            ButtonsExt.Button("auch king", ButtonsExt.Colors.green, "richtig", inline=True),
+            ButtonsExt.Button("nur cool", ButtonsExt.Colors.red, "falsch"),
+            ButtonsExt.Button("blöd", ButtonsExt.Colors.grey, "xxx", disabled=True)]))
 
-async def test(data):
-    print(data)
-    r = botRequests.POST(f"https://discord.com/api/v8/interactions/{data['id']}/{data['token']}/callback", {
-            "type": 4,
-            "data": {
-                "content": "Du hast auf " + ("1" if(data["data"]["custom_id"] == "click_one") else "2") + " gedrückt!"
-            }
-    })
+async def on_button_press(message: ButtonsExt.ResponseMessage):
+    if message.pressedButton.Custom_ID == "richtig":
+        await message.respond("richtig")
+    elif message.pressedButton.Custom_ID == "falsch":
+        await message.respond("falsch")
 
-
-client.run(token)
+client.run(settings.token)
