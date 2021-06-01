@@ -1,37 +1,30 @@
 import asyncio
-from logging import warning
-from botRequest import BotRequests
 import discord
 from discord.ext import commands
-import ButtonsExt
+import ButtonExt
 import settings
 
 client = commands.Bot(" ")
 
-botRequests = BotRequests(settings.token)
 
-@client.listen('on_connect')
+@client.listen('on_ready')
 async def on_ready():
     print("ready")
-    # entry = client.ws.EventListener(event="INTERACTION_CREATE", predicate=lambda x: x, result=result, future=future)
-    # self._dispatch_listeners.append(entry)
-    await ButtonsExt.prepare(client, on_button_press)
+    await ButtonExt.setup(client)
 
 
     
 @client.listen('on_message')
 async def on_message(message: discord.Message):
     if(message.content.startswith("!btn")):
-        (await ButtonsExt.Send(message.channel, "Was bin ich?", buttons=[
-            ButtonsExt.Button("king", ButtonsExt.Colors.blurple, "richtig", True),
-            ButtonsExt.Button("auch king", ButtonsExt.Colors.green, "richtig", inline=True),
-            ButtonsExt.Button("nur cool", ButtonsExt.Colors.red, "falsch"),
-            ButtonsExt.Button("blöd", ButtonsExt.Colors.grey, "xxx", disabled=True)]))
+        x = await ButtonExt.Send(message.channel, "Was bin ich?", buttons=[
+            ButtonExt.Button(label="drück mich", color=ButtonExt.Colors.blurple, customID="cuhler_button", inline=True),
+            ButtonExt.LinkButton(label="links gibt es auch", url="https://discord.com", inline=True)
+        ])
+        btn, msg = await ButtonExt.wait_for_press_id_on(x, "cuhler_button")
+        await msg.respond("ok bro.")
 
-async def on_button_press(message: ButtonsExt.ResponseMessage):
-    if message.pressedButton.Custom_ID == "richtig":
-        await message.respond("richtig")
-    elif message.pressedButton.Custom_ID == "falsch":
-        await message.respond("falsch")
+async def on_button_press(message: ButtonExt.ResponseMessage):
+   await message.respond(f"Du hast '{message.pressedButton.button.label}' gedrückt")
 
 client.run(settings.token)
