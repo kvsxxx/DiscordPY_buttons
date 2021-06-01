@@ -102,7 +102,7 @@ wait_for_press_anybutton_on(message: discord.Message, check = None)
 Wartet bis irgend ein Button auf der angegeben Nachricht gedrückt wurde
 
 ```py
-wait_for_press_on_id(custom_id: str = None, check = None)
+wait_for_press_any_withID(custom_id: str = None, check = None)
 ```
 Wartet bis ein Button mit der angegeben *custom_id* auf irgendeiner Nachricht gedrückt wurde
 
@@ -123,7 +123,7 @@ wait_for_anybutton(check = lambda btn, msg: btn.label == "ein text")
 # Dokumentation
 
 
-## Message
+### Message
 
 Enthält alles was `discord.Message` hat plus:
 
@@ -133,7 +133,11 @@ Enthält alles was `discord.Message` hat plus:
 
     Eine Liste aus Buttons die in der Nachricht sind
 
-## ResponseMessage
+## Klassen
+
+Alle Klassen in der Extension
+
+### ResponseMessage
 
 Enthält alles was `ButtonExt.Message` enthält plus:
 
@@ -161,7 +165,7 @@ Enthält alles was `ButtonExt.Message` enthält plus:
 
     > Wenn Ninja Mode True ist, dann wird kein content gesendet, aber wird als fertig dings markiert
 
-## Interaction
+### Interaction
 
 Eine Interaction Klasse
 
@@ -177,7 +181,28 @@ Eine Interaction Klasse
     ```
     Das Intearction Token
 
-## PressedButton
+### Colors
+
+Eine Klasse mit Farben für Buttons
+
+- `Primary`, `blurple`
+    ```py
+    1
+    ```
+- `Secondary`, `grey`
+    ```py
+    2
+    ```
+- `Succes`, `green`
+    ```py
+    3
+    ```
+- `Danger`, `red`
+    ```py
+    4
+    ```
+
+### PressedButton
 
 Ein Gedruckter Button
 
@@ -195,9 +220,9 @@ Enthält alles aus `Interaction` plus
     ```
     Ehrlich... Keine Ahnung was das ist
 
-## Button
+### Button
 
-### Init
+#### Init
 
 ```py
 label: str, color: int, customID: str, inline: bool = False, emoji: discord.Emoji = None, disabled: bool = False
@@ -227,7 +252,7 @@ label: str, color: int, customID: str, inline: bool = False, emoji: discord.Emoj
 
     True wenn der Button nicht drückbar sein soll
 
-### Props
+#### Props
 
 - type
     ```py
@@ -265,9 +290,9 @@ label: str, color: int, customID: str, inline: bool = False, emoji: discord.Emoj
     ```
     Ob der Button nicht drückbar ist
 
-## Linkbutton
+### Linkbutton
 
-### Init
+#### Init
 
 ```py
 label: str, url: str, inline: bool = False, emoji: discord.Emoji = None, disabled: bool = False
@@ -285,7 +310,7 @@ label: str, url: str, inline: bool = False, emoji: discord.Emoji = None, disable
 
 `disabled` True wenn der Button nicht drückbar sein soll
 
-### Props
+#### Props
 
 - type 
     ```py
@@ -323,12 +348,46 @@ label: str, url: str, inline: bool = False, emoji: discord.Emoji = None, disable
     ```
     Ob der Button nicht drückbar ist
 
-## Send
+## Funktionen
+
+Alle Funktionen in der Extension
+
+### setup
+
+### Send
+
+```py
+(_client: commands.Bot, _method = None)
+```
+
+**Coroutine**
+
+Sendet eine Nachricht in einen Text Channel
+(Modifiziert für buttons)
+
+#### Parameter
+
+```py
+(commands.Bot) _client
+```
+Der Client (muss commands.Bot sein, wegen dem client.listen() Event)
+```py
+(function) _method
+```
+Die Funktion die ausgeführt werden soll wenn ein Button gedrückt wurde
+
+Wenn keine Methode angegeben, wird automatisch eine leere Response gesendet damit keine Fehler aufkommen
+
+
+### Send
 
 ```py
 Send(channel: discord.TextChannel or str, content: str = None, *, tts: bool = False, embed: discord.Embed = None, file=None, files=None, 
-    reference: discord.Message or int = None, delete_after=None, nonce=None, allowed_mentions=None, mention_author=None, buttons: List[Button] = None) -> Message:
+    reference: discord.Message or int = None, delete_after=None, nonce=None, allowed_mentions=None, mention_author=None, buttons: List[Button] = None) -> Message
 ```
+
+**Coroutine**
+
 Sendet eine Nachricht in einen Text Channel
 (Modifiziert für buttons)
 
@@ -400,10 +459,125 @@ Exception
 ```
 Wird ausgelöst wenn die Nachricht ungültig ist
 
-Rückgabe
-----------------
+#### Rückgabe
 ```py
 (ButtonExt.Message)
 ```
 Die gesendete Nachricht
+
+
+### wait_for_anybutton
+```py
+wait_for_anybutton(check = None)
 ```
+**Coroutine**
+
+Wartet bis irgendein Button auf irgendeiner Nachricht gedrückt wurde
+
+#### Parameter
+
+
+- check
+    ```py
+    function(PressedButton, ResponseMessage)
+    ```
+    Die Funktion die `True` zurück geben muss, damit das Ergebnis "gültig" ist
+
+#### Rückgabe
+```py
+Tuple[PressedButton, ButtonExt.Message]
+```
+Der gedrückte Button und die Nachricht auf der der Button gedrückt wurde
+
+### wait_for_press_anybutton_on
+```py
+wait_for_anybutton(message: ButtonExt.Message, check = None)
+```
+**Coroutine**
+
+Wartet bis irgendein Button auf der Nachricht gedrückt wurde
+
+#### Parameter
+
+- message
+    ```py
+    Button.Ext.Message
+    ```
+    Die Nachricht auf der der Button gedrückt wird
+
+- check
+    ```py
+    function(PressedButton, ResponseMessage)
+    ```
+    Die Funktion die `True` zurück geben muss, damit das Ergebnis "gültig" ist
+
+
+#### Rückgabe
+```py
+Tuple[PressedButton, ButtonExt.Message]
+```
+Der gedrückte Button und die Nachricht auf der der Button gedrückt wurde
+
+### wait_for_press_any_withID
+```py
+wait_for_anybutton(custom_id: str, check = None)
+```
+**Coroutine**
+
+Wartet bis irgendein Button auf der Nachricht gedrückt wurde
+
+#### Parameter
+
+- custom_id
+    ```py
+    str
+    ```
+    Die CustomID die der gedrückte Button haben muss
+
+- check
+    ```py
+    function(PressedButton, ResponseMessage)
+    ```
+    Die Funktion die `True` zurück geben muss, damit das Ergebnis "gültig" ist
+
+
+#### Rückgabe
+```py
+Tuple[PressedButton, ButtonExt.Message]
+```
+Der gedrückte Button und die Nachricht auf der der Button gedrückt wurde
+
+### wait_for_press_id_on
+```py
+wait_for_anybutton(message: ButtonExt.Message, custom_id: str, check = None)
+```
+**Coroutine**
+
+Wartet bis ein Button mit einer bestimmten customID auf der Nachricht gedrückt wurde
+
+#### Parameter
+
+- custom_id
+    ```py
+    str
+    ```
+    Die CustomID die der gedrückte Button haben muss
+
+- message
+    ```py
+    Button.Ext.Message
+    ```
+    Die Nachricht auf der der Button gedrückt wird
+
+- check
+    ```py
+    function(PressedButton, ResponseMessage)
+    ```
+    Die Funktion die `True` zurück geben muss, damit das Ergebnis "gültig" ist
+
+
+#### Rückgabe
+```py
+Tuple[PressedButton, ButtonExt.Message]
+```
+Der gedrückte Button und die Nachricht auf der der Button gedrückt wurde

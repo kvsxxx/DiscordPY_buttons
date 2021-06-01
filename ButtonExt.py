@@ -529,7 +529,31 @@ async def wait_for_anybutton(check = None) -> Coroutine[Tuple[PressedButton, Mes
     else:
         return await wait_for_anybutton(check)
   
-async def wait_for_press_anybutton_on(message: discord.Message, check = None) -> Coroutine[Tuple[PressedButton, Message], None, None]:
+async def wait_for_press_anybutton_on(message: Message, check = None) -> Coroutine[Tuple[PressedButton, Message], None, None]:
+    #region
+    """Wartet bist irgendeinbutton auf einer Nachricht gedrückt wird
+    
+    Parameter
+    ----------------
+    ```py
+    (BbuttonExt.Message) message
+    ```
+    Die Nachricht auf der irgendein Button gedrückt wird
+    ```py
+    (function) check
+    ```
+    Der Check
+    Standartmäßig: `None`
+    
+    
+    Rückgabe
+    ----------------
+    ```py
+    (Coroutine[Tuple[PressedButton, Message], None, None])
+    ```
+    Der gedrückte Button und die Nachricht
+    """
+    #endregion
     btn, msg = await wait_for_anybutton(check=lambda btn, msg: msg.id == message.id)
 
     if check != None and check(btn, msg):
@@ -537,7 +561,7 @@ async def wait_for_press_anybutton_on(message: discord.Message, check = None) ->
     else:
         return (btn, msg)
     
-async def wait_for_press_on_id(custom_id: str = None, check = None) -> Coroutine[Tuple[PressedButton, Message], None, None]:
+async def wait_for_press_any_withID(custom_id: str = None, check = None) -> Coroutine[Tuple[PressedButton, Message], None, None]:
     #region
     """Wartet auf einen Druck von einem Button auf irgendeiner Nachricht mit einer bestimmten customID
     
@@ -570,14 +594,14 @@ async def wait_for_press_on_id(custom_id: str = None, check = None) -> Coroutine
     else:
         return (btn, msg)
 
-async def wait_for_press_id_on(message: discord.Message, custom_id: str, check = None) -> Coroutine[Tuple[PressedButton, Message], None, None]:
+async def wait_for_press_id_on(message: Message, custom_id: str, check = None) -> Coroutine[Tuple[PressedButton, Message], None, None]:
     #region
     """Wartet bis ein Button mit der CustomID auf der Nachricht gedrückt wurde
     
     Parameter
     ----------------
     ```py
-    (discord.Message) message
+    (ButtonExt.Message) message
     ```
     Die Nachricht auf der auf die Auslösung vom Button gewarten werden soll  
     ```py
