@@ -203,17 +203,23 @@ Enthält alles aus `Interaction` plus
 label: str, color: int, customID: str, inline: bool = False, emoji: discord.Emoji = None, disabled: bool = False
 ```
 
-`label` - Der Text der angezeigt wird für den Button
+- `label`
+    Der Text der angezeigt wird für den Button
 
-`color` - Die Farbe vom Button. Farben gibt es bei `ButtonExt.Colors`
+- `color`
+    Die Farbe vom Button. Farben gibt es bei `ButtonExt.Colors`
 
-`customID` - Eine CustomID mit dem der Button jederzeit identifiziert werden kann
+- `customID`
+    Eine CustomID mit dem der Button jederzeit identifiziert werden kann
 
-`inline` - Ob der Button in einer Reihe angezeigt werden soll
+- `inline`
+    Ob der Button in einer Reihe angezeigt werden soll
 
-`Emoji` - *noch* keine Ahnung
+- `Emoji`
+    *noch* keine Ahnung
 
-`disabled` True wenn der Button nicht drückbar sein soll
+- `disabled` 
+    True wenn der Button nicht drückbar sein soll
 
 ### Props
 
