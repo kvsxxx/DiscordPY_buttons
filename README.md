@@ -314,5 +314,84 @@ label: str, url: str, inline: bool = False, emoji: discord.Emoji = None, disable
 ## Send
 
 ```py
+Send(channel: discord.TextChannel or str, content: str = None, *, tts: bool = False, embed: discord.Embed = None, file=None, files=None, 
+    reference: discord.Message or int = None, delete_after=None, nonce=None, allowed_mentions=None, mention_author=None, buttons: List[Button] = None) -> Message:
+```
+Sendet eine Nachricht in einen Text Channel
+(Modifiziert für buttons)
 
+#### Parameter
+
+```py
+(discord.TextChannel or str) channel
+```
+Der Textchannel oder die ID vom Channel in den die Nachricht geschickt werden soll 
+```py
+(str) content
+```
+Der Textcontent von der Nachricht
+Standartmäßig: `None`
+```py
+(bool) tts
+```
+Ob die Nachricht als TTS Nachricht gesehen werden soll
+Standartmäßig: `False`
+```py
+(discord.Embed) embed
+```
+Das Discord Embed für die Nachricht das gesendet werden soll
+Standartmäßig: `None`
+```py
+([type]) file
+```
+Die Datei die gesendet werden soll
+Standartmäßig: `None`
+```py
+([type]) files
+```
+Die Dateien die angehangen werden sollen
+Standartmäßig: `None`
+```py
+(discord.Message or int) reference
+```
+Die Nachricht die erwähnt werden soll
+Standartmäßig: `None`
+```py
+([type]) delete_after
+```
+Nach wieviel Sekunden die Nachricht gelöscht werden soll
+Standartmäßig: `None`
+```py
+([type]) nonce
+```
+Keine Ahnung
+Standartmäßig: `None`
+```py
+([type]) allowed_mentions
+```
+Welche Erwähnungen erlaubt werden sollen 
+Standartmäßig: `None`
+```py
+([type]) mention_author
+```
+Ob der Author erwähnt werden soll oder so
+Standartmäßig: `None`
+```py
+(List[Button]) buttons
+```
+Die Buttons in der Nachricht
+Standartmäßig: `None`
+
+#### Exceptions
+```py
+Exception
+```
+Wird ausgelöst wenn die Nachricht ungültig ist
+
+Rückgabe
+----------------
+```py
+(ButtonExt.Message)
+```
+Die gesendete Nachricht
 ```
