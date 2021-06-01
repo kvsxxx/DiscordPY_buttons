@@ -28,17 +28,17 @@ async def on_connect():
     await ButtonExt.setup(client)
 ```
 
->>> Bei der Setup Funktion kann nach dem Client auch eine eigene Funktion angegeben werden, die ausgelöst wird, wenn ein Button gedrückt wird
->>> Wenn keine angegeben, wird einfach eine leere Response gesendet, damit nicht `Diese Interaktion ist fehlgeschlagen.` angezeigt wird
->>> Ansonsten wird zur funktion als argument ein `ButtonExt.RespondMessage` gesendet
->>> ```py
->>>     ...
->>>     await ButtonExt.setup(client, on_button)
->>> 
->>>
->>> async def on_button(message):
->>>     ...
->>> ```
+> Bei der Setup Funktion kann nach dem Client auch eine eigene Funktion angegeben werden, die ausgelöst wird, wenn ein Button gedrückt wird
+> Wenn keine angegeben, wird einfach eine leere Response gesendet, damit nicht `Diese Interaktion ist fehlgeschlagen.` angezeigt wird
+> Ansonsten wird zur funktion als argument ein `ButtonExt.RespondMessage` gesendet
+> ```py
+>     ...
+>     await ButtonExt.setup(client, on_button)
+> 
+>
+> async def on_button(message):
+>     ...
+> ```
 
 ## Buttons senden
 
