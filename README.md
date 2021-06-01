@@ -139,23 +139,29 @@ Enthält alles was `ButtonExt.Message` enthält plus:
 
 - pressedButton
 
-    `ButtonExt.PressedButton`
+    ```py
+    ButtonExt.PressedButton
+    ```
 
     Der gedrückte Button
 
 - acknowledge
 
-    `function()`
+    ```py
+    function()
+    ```
 
     Sendet eine "response", das die Interaction erhalten wurde, das ist das wo da steht "Denkt nach..."
 
 - respond
 
-    `function(content=None, *, embed: discord.Embed = None, file=None,          files=None, buttons: List[Button] = None, ninjaMode = False)`
+    ```py
+    function(content=None, *, embed: discord.Embed = None, file=None, files=None, buttons: List[Button] = None, ninjaMode = False)`
+    ```
 
     Antwortet auf die Nachricht
 
-    >>> Wenn Ninja Mode True ist, dann wird kein content gesendet, aber wird als fertig dings markiert
+    > Wenn Ninja Mode True ist, dann wird kein content gesendet, aber wird als fertig dings markiert
 
 ## Interaction
 
@@ -163,13 +169,17 @@ Eine Interaction Klasse
 
 - ID
 
-    `string`
+    ```py
+    string
+    ```
 
     Die Interaction ID
 
 - Token
 
-    `string`
+    ```py
+    string
+    ```
 
     Das Intearction Token
 
@@ -181,13 +191,17 @@ Enthält alles aus `Interaction` plus
 
 - Custom_ID
 
-    `string`
+    ```py
+    string
+    ```
 
     Die CustomID vom gedrückten Button
 
 - Component_type
 
-    `int`
+    ```py
+    int
+    ```
 
     Ehrlich... Keine Ahnung was das ist
 
