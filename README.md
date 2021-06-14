@@ -1,3 +1,5 @@
+Note: This project is currently under a rewirte as a pip package, plz be patient and you get a better and safer button package
+
 # DiscordPY_buttons
 
 Das hier ist eine uh Extension für `discord.py` damit Buttons funktionieren, hier sind... docs oder so?
