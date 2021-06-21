@@ -1,4 +1,4 @@
-Note: This project is currently under a rewirte as a pip package, plz be patient and you get a better and safer button package
+Note: This project won't be conntinued, but [we created](https://github.com/KusoRedsto/discord_py_buttons) a [pip package](https://pypi.org/project/discord-py-buttons/) with buttons
 
 # DiscordPY_buttons
 
