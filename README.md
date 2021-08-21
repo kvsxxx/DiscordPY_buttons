@@ -1,4 +1,4 @@
-Note: This project won't be conntinued, but [we created](https://github.com/KusoRedsto/discord_py_buttons) a [pip package](https://pypi.org/project/discord-py-buttons/) with buttons
+Note: This project won't be continued, but [we created](https://github.com/KusoRedsto/discord_py_buttons) a [pip package](https://pypi.org/project/discord-py-buttons/) with buttons
 
 # DiscordPY_buttons
 
